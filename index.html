@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A2Z DSA Tracker</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============================= SIDEBAR ============================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A2Z</div>
+      <div class="brand-text">
+        <strong>DSA Tracker</strong>
+        <span>OFFLINE &middot; LOCAL</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item active" data-view="dashboard"><span class="ic">&#9673;</span> Dashboard</div>
+      <div class="nav-item" data-view="problems"><span class="ic">&#9776;</span> Problems</div>
+      <div class="nav-item" data-view="topics"><span class="ic">&#9635;</span> Topics</div>
+      <div class="nav-item" data-view="revisions"><span class="ic">&#8635;</span> Revisions</div>
+      <div class="nav-item" data-view="stats"><span class="ic">&#9776;</span> Statistics</div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="streak-chip">
+        <div>
+          <div class="lbl">Current streak</div>
+          <div class="val num" id="sidebarStreak">0 days</div>
+        </div>
+        <div class="flame">&#128293;</div>
+      </div>
+      <button class="btn btn-sm" id="btnExportSide" style="width:100%; justify-content:center;">&#8681; Export progress</button>
+    </div>
+  </aside>
+
+  <!-- ============================== MAIN ================================ -->
+  <main class="main">
+
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+        <div>
+          <h1 id="viewTitle">Dashboard</h1>
+          <div class="sub" id="viewSub">Your progress through Striver's A2Z DSA Sheet</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <input type="file" id="importFile" accept=".json" class="hidden" />
+        <button class="btn" id="btnImport">&#8593; Import</button>
+        <button class="btn" id="btnExport">&#8681; Export</button>
+        <button class="btn btn-danger" id="btnReset">&#10005; Reset</button>
+      </div>
+    </div>
+
+    <!-- ============================ DASHBOARD =========================== -->
+    <section class="view active" id="view-dashboard">
+
+      <div class="grid grid-stats">
+        <div class="card stat-card">
+          <div class="stat-label">Total problems</div>
+          <div class="stat-value num" id="statTotal">0</div>
+          <div class="stat-sub">Across 18 topics</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Solved</div>
+          <div class="stat-value accent num" id="statSolved">0</div>
+          <div class="stat-sub" id="statSolvedPct">0% complete</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Attempted</div>
+          <div class="stat-value amber num" id="statAttempted">0</div>
+          <div class="stat-sub">In progress</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Remaining</div>
+          <div class="stat-value num" id="statRemaining">0</div>
+          <div class="stat-sub">Not started</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Longest streak</div>
+          <div class="stat-value num" id="statLongestStreak">0</div>
+          <div class="stat-sub">Days in a row</div>
+        </div>
+      </div>
+
+      <div class="grid grid-mid">
+        <div class="card">
+          <div class="card-title">
+            <span>Overall progress</span>
+            <span class="num" id="progressBarPct" style="color:var(--accent-strong)">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+          <div style="display:flex; gap:22px; margin-top:20px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:140px;">
+              <div class="stat-label" style="margin-bottom:4px;">Solved today</div>
+              <div class="stat-value num" id="statToday" style="font-size:20px;">0</div>
+            </div>
+            <div style="flex:1; min-width:140px;">
+              <div class="stat-label" style="margin-bottom:4px;">This week</div>
+              <div class="stat-value num" id="statWeek" style="font-size:20px;">0</div>
+            </div>
+            <div style="flex:1; min-width:140px;">
+              <div class="stat-label" style="margin-bottom:4px;">This month</div>
+              <div class="stat-value num" id="statMonth" style="font-size:20px;">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Completion</span></div>
+          <div class="ring-wrap">
+            <svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" stroke="var(--surface-2)" stroke-width="12" fill="none"/>
+              <circle id="ringProgress" cx="60" cy="60" r="50" stroke="var(--accent)" stroke-width="12" fill="none"
+                stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+              <text x="60" y="66" text-anchor="middle" class="ring-center-label" fill="var(--text)" id="ringLabel">0%</text>
+            </svg>
+            <div class="ring-legend">
+              <div class="legend-row"><span class="legend-dot" style="background:var(--accent)"></span> Solved</div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--amber)"></span> Attempted</div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--surface-2); border:1px solid var(--border)"></span> Remaining</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-title">
+          <span>Contribution activity — <span id="heatmapYear"></span></span>
+          <span style="font-weight:400; color:var(--text-faint); font-size:11px;" id="heatmapTotal"></span>
+        </div>
+        <div class="heatmap-scroll">
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <span class="heat-cell l0"></span>
+          <span class="heat-cell l1"></span>
+          <span class="heat-cell l2"></span>
+          <span class="heat-cell l3"></span>
+          <span class="heat-cell l4"></span>
+          <span>More</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-title"><span>Topic-wise progress</span></div>
+        <div class="grid grid-topics" id="topicMiniGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================ PROBLEMS ============================= -->
+    <section class="view" id="view-problems">
+      <div class="filter-bar">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search problems by name..." />
+        <select class="filter-select" id="filterTopic"><option value="">All Topics</option></select>
+        <select class="filter-select" id="filterDifficulty">
+          <option value="">All Difficulty</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+        <select class="filter-select" id="filterStatus">
+          <option value="">All Status</option>
+          <option value="not-started">Not Started</option>
+          <option value="attempted">Attempted</option>
+          <option value="solved">Solved</option>
+        </select>
+        <select class="filter-select" id="filterFav">
+          <option value="">All</option>
+          <option value="fav">Favorites only</option>
+        </select>
+        <span class="filter-count" id="filterCount"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="problems-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fav</th>
+              <th style="min-width:220px;">Problem</th>
+              <th>Difficulty</th>
+              <th>Platform</th>
+              <th>Status</th>
+              <th>Date Solved</th>
+              <th>Time (min)</th>
+              <th>Rev 1</th>
+              <th>Rev 2</th>
+              <th>Rev 3</th>
+              <th style="min-width:140px;">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="problemsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================= TOPICS =============================== -->
+    <section class="view" id="view-topics">
+      <div class="grid grid-topics" id="topicsFullGrid"></div>
+    </section>
+
+    <!-- ============================ REVISIONS ============================= -->
+    <section class="view" id="view-revisions">
+      <div class="card">
+        <div class="card-title"><span>Problems due for revision</span></div>
+        <div class="table-wrap rev-table-wrap">
+          <table class="problems-table">
+            <thead>
+              <tr>
+                <th>Problem</th>
+                <th>Topic</th>
+                <th>Date Solved</th>
+                <th>Rev 1</th>
+                <th>Rev 2</th>
+                <th>Rev 3</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="revisionsBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="revisionsEmpty">
+          <div class="ic">&#10003;</div>
+          Solve a few problems to start tracking revisions here.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ STATISTICS ============================ -->
+    <section class="view" id="view-stats">
+      <div class="grid grid-mid">
+        <div class="card">
+          <div class="card-title"><span>Solving statistics</span></div>
+          <div class="stat-list">
+            <div class="row"><span>Average problems / day</span><span class="v num" id="statAvgDay">0</span></div>
+            <div class="row"><span>Total active study days</span><span class="v num" id="statStudyDays">0</span></div>
+            <div class="row"><span>Total estimated study hours</span><span class="v num" id="statStudyHours">0h</span></div>
+            <div class="row"><span>Best solving day</span><span class="v num" id="statBestDay">—</span></div>
+            <div class="row"><span>Current streak</span><span class="v num" id="statCurrStreak2">0</span></div>
+            <div class="row"><span>Longest streak</span><span class="v num" id="statLongStreak2">0</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Difficulty breakdown</span></div>
+          <div class="stat-list" id="difficultyBreakdown"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-title"><span>Topic mastery</span></div>
+        <div class="grid grid-topics" id="topicStatsGrid"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+<div id="toastHost"></div>
+<div id="modalHost"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
