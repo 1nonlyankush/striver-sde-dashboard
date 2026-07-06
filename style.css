@@ -1,13 +1,7 @@
-/* ==========================================================================
-   Striver A2Z DSA Tracker — Stylesheet
-   Design language: "terminal ledger" — a dark command-deck aesthetic built
-   around a monospaced numeric register (stats, streaks, counts) paired with
-   a clean grotesque for UI chrome. Green is earned, not decorative: it only
-   ever means "solved".
-   ========================================================================== */
+
 
 :root {
-  /* ---- Palette -------------------------------------------------------- */
+  /* ---- Palette ---- */
   --bg:            #0a0e13;
   --bg-raised:     #0f151c;
   --surface:       #131a22;
@@ -20,7 +14,7 @@
   --text-dim:      #93a1b0;
   --text-faint:    #5c6b7a;
 
-  --accent:        #35d07f;   /* solved / primary green */
+  --accent:        #35d07f;   /* solved - primary green */
   --accent-dim:    #1e7a4c;
   --accent-glow:   rgba(53, 208, 127, 0.18);
   --accent-strong: #4fe89a;
