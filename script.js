@@ -1,13 +1,7 @@
-/* ==========================================================================
-   Striver A2Z DSA Tracker — Application Logic
-   Pure vanilla JS. No frameworks, no build step, no network calls.
-   Everything persists to localStorage and works fully offline.
-   ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. RAW PROBLEM DATA
-   Format per row: [topic, subtopic, name, difficulty, platform, link]
-   -------------------------------------------------------------------------- */
+ //  1. RAW PROBLEM DATA
+ //  Format per row: [topic, subtopic, name, difficulty, platform, link]
+   
 const RAW_PROBLEMS = [
 ['Learn the Basics','Basics','User Input / Output','Easy','GeeksforGeeks','https://www.geeksforgeeks.org/c-input-output/'],
 ['Learn the Basics','Basics','Data Types','Easy','GeeksforGeeks','https://www.geeksforgeeks.org/data-types-in-c/'],
